@@ -4,8 +4,14 @@
  *
  * @param {number} n - The number of prime numbers to generate.
  * @returns {number[]} An array containing the first n prime numbers.
+ * @throws {RangeError} If n is less than 1, as at least one prime number must be requested.
  */
 export function generatePrimes(n) {
+
+ // Validate the input to ensure that n is a positive safe integer.
+if (!Number.isSafeInteger(n) || n < 1) {
+    throw new RangeError('n must be a positive safe integer');
+}
     // Initialise with 2, as it is the only even prime number.
     const primeNumbers = [2];
 
