@@ -1,0 +1,15 @@
+{
+  "name": "prime_tables",
+  "version": "1.0.0",
+  "description": "An application that generates multiplication tables using prime numbers.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage"
+  },
+  "keywords": [],
+  "author": "Nicole Stronge",
+  "license": "ISC"
+}
