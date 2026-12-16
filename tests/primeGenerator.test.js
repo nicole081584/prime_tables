@@ -114,3 +114,37 @@ test('Throws a RangeError when n is a symbol', () => {
 test('Throws a RangeError when n is undefined', () => {
     assert.throws(() => generatePrimes(), RangeError);
 });
+// Test 19: Verify that values exceeding the maximum are rejected.
+test('Throws a RangeError when n exceeds the maximum', () => {
+    assert.throws(() => generatePrimes(100001), RangeError);
+});
+// Test 20: Verify that the algorithm generates 10,000 primes correctly
+// within a generous performance threshold, allowing for
+// differences in hardware and runtime conditions.
+test('Generates 10000 prime numbers within 1000 ms', () => {
+    const n = 10000;
+    const maxExecutionTime = 1000;
+
+    // Measure only the execution time of the prime generator.
+    const start = performance.now();
+    const primes = generatePrimes(n);
+    const executionTime = performance.now() - start;
+
+    // Verify the number of generated primes and the final prime.
+    assert.equal(primes.length, n);
+    assert.equal(primes[primes.length - 1], 104729);
+
+    // Verify that execution meets the performance requirement.
+    assert.ok(
+        executionTime < maxExecutionTime,
+        `Prime generation took ${executionTime.toFixed(2)} ms, exceeding the performance threshold.`
+    );
+});
+// Test 21: Verify that the generator accepts the maximum supported input
+// and returns the correct number of primes and expected final prime.
+test('Generates 100000 primes at the maximum supported input', () => {
+    const actual = generatePrimes(100000);
+
+    assert.equal(actual.length, 100000);
+    assert.equal(actual[actual.length - 1], 1299709);
+});
