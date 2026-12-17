@@ -7,6 +7,36 @@
  * excluding row and column headers.
  */
 export function generateMultiplicationTable(primes) {
+
+    // Largest integer operand whose square remains within
+    // JavaScript's safe integer range.
+    const MAX_SAFE_OPERAND = Math.floor(Math.sqrt(Number.MAX_SAFE_INTEGER));
+
+    // Validate that the input is a non-empty array.
+    if (!Array.isArray(primes) || primes.length === 0) {
+    throw new RangeError('primes must be a non-empty array');
+    }
+
+    // Validate each operand to ensure that all multiplication
+    // results remain within JavaScript's safe integer range.
+    for (const prime of primes) {
+        if (!Number.isSafeInteger(prime) || prime < 1 || prime > MAX_SAFE_OPERAND) {
+            throw new RangeError(
+                `All operands must be integers between 1 and ${MAX_SAFE_OPERAND}`
+            );
+        }
+    }
+
+    
+
+    const n = primes.length;
+    const table = [];
+
+    for (let i = 0; i < n; i++) {
+        const row = [];
+
+        for (let j = 0; j < n; j++) {
+
     const n = primes.length;
     const table = [];
 
@@ -28,4 +58,4 @@ export function generateMultiplicationTable(primes) {
     }
 
     return table;
-}
+}}}
