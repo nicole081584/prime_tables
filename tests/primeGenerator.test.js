@@ -51,7 +51,7 @@ test('Throws a RangeError when n is 0', () => {
 // at least one prime number must be requested.
 test('Throws a RangeError when n is negative', () => {
     assert.throws(() => generatePrimes(-5), RangeError);
-}); 
+});
 // Test 7: Verify that the generator rejects decimal numbers
 // because the number of requested primes must be a whole number.
 test('Throws a RangeError when n is a decimal', () => {
@@ -90,7 +90,7 @@ test('Throws a RangeError when n is Infinity', () => {
 // range are rejected to prevent numerical precision issues.
 test('Throws a RangeError when n exceeds the safe integer range', () => {
     assert.throws(
-        () => generatePrimes(Number.MAX_SAFE_INTEGER + 1),
+         () => generatePrimes(Number.MAX_SAFE_INTEGER + 1),
         RangeError
     );
 });
