@@ -11,5 +11,8 @@
   },
   "keywords": [],
   "author": "Nicole Stronge",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
 }
