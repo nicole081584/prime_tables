@@ -115,12 +115,14 @@ function renderTable(primes, matrix) {
  * @returns {Promise<void>}
  */
 async function handleFormSubmit(event) {
-    // Prevent the browser from performing a standard form submission.
     event.preventDefault();
 
     // Clear feedback from any previous request.
     statusMessage.textContent = '';
     errorMessage.textContent = '';
+
+    // Hide previous results to avoid displaying outdated information.
+    resultsSection.hidden = true;
 
     const n = primeCount.valueAsNumber;
 
