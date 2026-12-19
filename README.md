@@ -32,7 +32,7 @@ npm test
 npm run test:coverage
 ```
 
-All 44 unit and integration tests passed, including a performance test requiring 10,000 primes to be generated in under one second. The three tested application modules achieved 100% line and function coverage, with branch coverage ranging from 93.33% to 100%. Manual testing also covered table generation, keyboard navigation and recovery from invalid input.
+All 44 unit and integration tests passed, including a performance test requiring 10,000 primes to be generated in under one second. The three tested application modules achieved 100% line and function coverage and branch coverage. Manual testing also covered table generation, keyboard navigation and recovery from invalid input.
 
 ## What I'm pleased with
 
