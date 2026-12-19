@@ -137,9 +137,6 @@ async function handleFormSubmit(event) {
     generateButton.disabled = true;
     statusMessage.textContent = 'Generating multiplication table...';
 
-    // Hide previous results to avoid displaying outdated information.
-    resultsSection.hidden = true;
-
     try {
         const primes = await fetchPrimes(n);
         const matrix = generateMultiplicationTable(primes);

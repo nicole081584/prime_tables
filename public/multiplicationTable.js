@@ -2,9 +2,12 @@
  * Generates a symmetric multiplication matrix from an array
  * of prime numbers, avoiding duplicate multiplication operations.
  *
- * @param {number[]} primes - The prime numbers to multiply.
+ * @param {number[]} primes - A non-empty array of positive safe
+ * integer operands whose squares remain within the safe integer range.
  * @returns {number[][]} An N × N multiplication matrix,
  * excluding row and column headers.
+ * @throws {RangeError} If the input is not a non-empty array
+ * or contains invalid or numerically unsafe operands.
  */
 export function generateMultiplicationTable(primes) {
 
@@ -14,7 +17,7 @@ export function generateMultiplicationTable(primes) {
 
     // Validate that the input is a non-empty array.
     if (!Array.isArray(primes) || primes.length === 0) {
-    throw new RangeError('primes must be a non-empty array');
+        throw new RangeError('primes must be a non-empty array');
     }
 
     // Validate each operand to ensure that all multiplication
@@ -26,16 +29,6 @@ export function generateMultiplicationTable(primes) {
             );
         }
     }
-
-    
-
-    const n = primes.length;
-    const table = [];
-
-    for (let i = 0; i < n; i++) {
-        const row = [];
-
-        for (let j = 0; j < n; j++) {
 
     const n = primes.length;
     const table = [];
@@ -58,4 +51,4 @@ export function generateMultiplicationTable(primes) {
     }
 
     return table;
-}}}
+}
